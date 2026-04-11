@@ -1,0 +1,241 @@
+﻿Architectural Synthesis of GraphRAG for Financial Intelligence: Graph-Theoretic Foundations and Resource-Efficient Implementation Strategies
+The emergence of Graph Retrieval-Augmented Generation (GraphRAG) represents a paradigm shift in the processing of complex, relational datasets within the financial sector. Traditional information retrieval systems, primarily built upon vector-based semantic similarity, frequently fail to capture the multi-hop dependencies and hierarchical structures that define financial reality.1 Financial institutions operate within a dense web of interconnected entities, including corporate hierarchies, transaction networks, and regulatory frameworks, where the value of an individual data point is often subordinate to its relational context.4 For a computer science student, the implementation of a GraphRAG system offers a unique opportunity to frame real-world financial problems as rigorous graph-theory challenges while navigating the constraints of low-end hardware.6
+Theoretical Framework: Framing Financial Problems as Graph Challenges
+The effectiveness of GraphRAG in finance is rooted in its ability to transform qualitative financial narratives into structured topological representations.9 Unlike standard RAG, which treats a knowledge base as a collection of independent text segments, GraphRAG constructs a knowledge graph (KG) where entities are represented as nodes and their interactions as directed or undirected edges.11 This structural awareness allows for the application of classical graph algorithms to solve problems that were previously addressed through manual analysis or brittle, rule-based systems.4
+Anti-Money Laundering as a Cycle Detection Problem
+Money laundering involves the deliberate obscuration of fund origins through layered transactions across multiple entities.4 In a graph-theoretic sense, these activities often manifest as specific motifs within a transaction graph.14 Round-tripping, a common laundering technique, is fundamentally a cycle detection problem where the objective is to find a path where the source node    is equivalent to the sink node    after    hops through intermediate nodes   .14
+Traditional rule-based systems often generate a false positive rate exceeding 95% because they focus on isolated transaction thresholds rather than the topology of the flow.4 By representing transactions as directed edges    where    is the amount and    is the timestamp, computer science practitioners can apply Tarjan’s or Kosaraju’s algorithms to identify strongly connected components (SCCs) within the network.17 These SCCs often highlight clusters of accounts that frequently move funds between one another, a hallmark of layering.17
+Furthermore, the "smurfing" or "fan-in" pattern—where multiple small deposits are aggregated into a single target account—can be identified through in-degree analysis.14 A node with a high in-degree count from nodes that themselves have low out-degree variance suggests a coordinated structuring effort.14
+Ultimate Beneficial Ownership as Hierarchy Traversal
+The identification of an Ultimate Beneficial Owner (UBO) requires the traversal of complex corporate ownership structures.14 These structures are typically modeled as directed acyclic graphs (DAGs) or trees, where edges represent ownership percentages.14 Finding the UBO involves a recursive traversal of these ownership layers until an individual (rather than a legal entity) is reached at the end of the chain.14
+In a manual environment, this process is error-prone and time-consuming.14 Computationally, this is framed as a reachability problem in a graph.14 For a student project, this can be implemented as a breadth-first search (BFS) or depth-first search (DFS) with an accumulation function that calculates the effective control percentage    of a parent node    over a descendant    as:
+  
+
+where    is the ownership percentage associated with each edge in the path.18
+Risk Contagion and Systemic Dependency Mapping
+Financial risk contagion describes the cascading failure of institutions due to their interdependencies.19 This is modeled using graph theory by representing institutions as nodes and their financial obligations (loans, credit default swaps) as edges.19 The vulnerability of the system is often evaluated using centrality measures.18
+1. Betweenness Centrality: Identifies "bridge" institutions that sit on many shortest paths between other institutions. The failure of a high-betweenness node can disconnect parts of the financial network, amplifying the crisis.18
+2. Closeness Centrality: Measures how quickly a shock originating at one node can reach all other nodes in the network.18
+3. Minimum Spanning Tree (MST): To simplify the complexity of global markets, researchers often compute the MST of a correlation network.18 By converting a correlation matrix    into a distance matrix   , Kruskal's or Prim's algorithm can be used to extract the "backbone" of systemic risk.18
+
+
+Algorithmic Paradigm
+	Financial Application
+	Implementation Strategy
+	Cycle Detection
+	Anti-Money Laundering (Round-tripping)
+	Tarjan’s algorithm for SCC identification 17
+	Recursive Traversal
+	Ultimate Beneficial Ownership (UBO)
+	Weighted DFS/BFS for control accumulation 14
+	Centrality Analysis
+	Systemic Risk and Contagion
+	Brandes' algorithm for betweenness centrality 18
+	Community Detection
+	Fraud Ring Identification
+	Leiden or Louvain algorithm for modularity 16
+	Pathfinding
+	Transaction Monitoring
+	Dijkstra's for shortest-path fund flow analysis 17
+	Resource-Efficient GraphRAG: Overcoming the Hardware Tax
+The primary deterrent to implementing GraphRAG for students is the significant computational overhead.5 Microsoft's original GraphRAG implementation utilizes a hierarchical community-based search that involves extensive community summarization, leading to high token costs and latency.1 For low-end hardware, such as a laptop with 8GB to 16GB of RAM, this approach is often untenable.24
+Optimized Architectures: LightRAG and Nano-GraphRAG
+To facilitate research on restricted hardware, frameworks like LightRAG and Nano-GraphRAG have introduced architectural optimizations.7 LightRAG replaces the heavy community summarization layer with a dual-level retrieval paradigm.23
+   * Low-Level Retrieval: Focuses on specific entities and relationships, providing high-precision answers for factual queries.21
+   * High-Level Retrieval: Captures broader themes and multi-hop connections by traversing the graph topology.21
+A key innovation in these lightweight systems is the use of graph-based text indexing rather than exhaustive graph regeneration.7 When new documents are added, LightRAG performs incremental updates by unioning the new entities and relations into the existing graph, reducing the update cost to roughly 1/6000 of the token count required by traditional GraphRAG.7
+Quantization and Model Selection for 8GB Systems
+Running Large Language Models (LLMs) for the extraction and generation phases of GraphRAG requires careful memory management.24 Quantization, particularly the GGUF (GPT-Generated Unified Format), allows 8B parameter models to run on systems with limited VRAM by reducing weight precision from 16-bit to 4-bit.25
+
+
+Model Variant
+	Parameters
+	Quantization
+	RAM Usage (Approx.)
+	Tokens/Sec (Low-end CPU)
+	Llama-3.1 8B
+	8B
+	Q4_K_M
+	4.7 GB 25
+	18 - 22 25
+	Phi-3 Mini
+	3.8B
+	Q4_0
+	2.3 GB 25
+	28 - 32 25
+	Mistral-7B v0.3
+	7B
+	Q4_0
+	4.1 GB 25
+	24 - 26 25
+	Gemma-2 9B
+	9B
+	Q4_0
+	5.5 GB 25
+	14 - 16 25
+	StableLM-2
+	1.6B
+	Q4_0
+	0.8 GB 25
+	80 - 120 25
+	For a system with 8GB of total RAM, the operating system and background applications typically consume 2GB to 3GB.25 This leaves approximately 5GB to 6GB for the LLM and the graph database.25 In this environment, an 8B model at 4-bit quantization is the upper limit, while a 3B model like Llama-3.2 or Phi-3 is recommended for a smoother multitasking experience.25
+The Role of KV Cache in Low-Memory Contexts
+A critical but often overlooked component of hardware optimization is the Key-Value (KV) cache.24 The KV cache stores the attention states of previous tokens to speed up generation.24 However, its memory footprint grows linearly with the context length   .24 For a model with    layers,    attention heads, and a head dimension   , the KV cache size in bytes is:
+  
+
+At a 16-bit precision, an 8B model with 32 layers and 32 heads of dimension 128 will consume approximately 320 KB per token.24 A 32,000-token context window would require 10GB of RAM just for the cache, effectively crashing a low-end system.24 Students must use KV cache quantization (4-bit or 8-bit) or limit context windows to 4,000 tokens to remain within hardware bounds.24
+Data Engineering for Financial Knowledge Graphs
+The success of a GraphRAG system is heavily dependent on the quality of the underlying Knowledge Graph.22 In the financial sector, this involves ingesting a mixture of structured reports and unstructured news.9
+Entity Resolution: The Core Challenge
+Financial data is notorious for naming inconsistencies.37 The same company might be referred to as "Apple Inc.," "Apple," or its ticker "AAPL".11 If these are not resolved to a single node, the graph becomes fragmented, and multi-hop traversal fails.2
+Entity resolution in GraphRAG is a two-step process:
+   1. Deterministic Matching: Using unique identifiers like Central Index Key (CIK) numbers from the SEC or International Securities Identification Numbers (ISIN) to merge nodes.37
+   2. Probabilistic Matching: Using the LLM to analyze the context and relationships of two nodes to determine if they represent the same real-world entity.30
+Research indicates that ungoverned source data can produce 30% to 40% more duplicate or ambiguous nodes, which degrades the performance of the LLM during retrieval.34 Effective "blocking" strategies—limiting the comparison scope to entities with similar attributes—can improve the efficiency of resolution on low-end hardware.37
+Processing SEC Edgar Filings
+For student projects, the SEC EDGAR database provides an ideal source of financial data.36 Filings such as Form 10-K (annual reports) and Form 13-F (institutional manager holdings) can be used to construct a multi-layered KG.36
+   * Layer 1 (Structured): Extracting :Manager-``->:Company relationships from Form 13-F.36
+   * Layer 2 (Unstructured): Using the LLM to extract :Company-``->:Concept relationships from the "Risk Factors" section of the 10-K.36
+   * Layer 3 (Lexical): Connecting chunks of text to the entities they mention, creating a hybrid graph that supports both vector and graph-based retrieval.27
+Temporal Dynamics and Conflict Resolution
+Financial facts are not static.46 A company's CEO, credit rating, or market capitalization changes over time.29 Temporal Knowledge Graphs (TKGs) treat time as a first-class dimension.46
+When building a TKG, every edge    is enriched with a timestamp   , forming a quadruple   .47 This allows the GraphRAG system to answer temporal questions such as, "What did the fraud network look like before the 2023 compliance breach?".46 On low-end hardware, managing temporal edges requires efficient pruning of invalidated facts to prevent the graph size from growing uncontrollably.29
+Implementation Roadmap: A Modular Approach for Students
+A student-led GraphRAG project should be partitioned into modular components to allow for iterative testing and debugging.34
+Phase 1: Ingestion and Semantic Chunking
+The document ingestion pipeline must break large financial reports into manageable chunks while preserving the co-occurrence of entities.34 Chunks of 500 to 1,000 tokens with a 10% to 15% overlap are typically used to ensure that relationships spanning paragraph boundaries are captured.34 For SEC filings, it is beneficial to segment by document sections (e.g., Item 1A: Risk Factors) to provide higher-level metadata to the extraction model.36
+Phase 2: Graph Extraction and Storage
+Extraction is the most LLM-intensive phase.22 To minimize costs on low-end hardware, students can use "small but capable" models like Llama-3.2 3B or Phi-3 for extraction.25 The extraction prompt must be carefully engineered to identify entities, their types, and descriptions, along with relationship descriptions and strengths.27
+For storage, open-source graph databases like Neo4j or Memgraph are industry standards.6 Memgraph, being an in-memory graph database, is particularly suited for low-latency traversals on consumer hardware, provided the graph size fits within the available RAM.40
+Phase 3: The Retrieval Interface
+The retrieval layer must translate natural language into graph queries.44 This is achieved through a "Text-to-Cypher" pipeline.44
+   1. Query Rewriting: For conversational systems, the system must rewrite follow-up questions into standalone queries.39
+   2. Entity Linking: The system identifies entities in the query and matches them to nodes in the KG.3
+   3. Subgraph Traversal: The system executes a graph query to retrieve the local neighborhood (e.g., 2-hop or 3-hop neighbors) of the matched nodes.9
+   4. Context Fusion: The retrieved graph data is serialized into text and combined with relevant text chunks from vector search to form the prompt for the final answer generation.21
+Phase 4: Performance Evaluation
+Evaluation of RAG systems is notoriously difficult without "golden" ground-truth datasets.55 Students should focus on two primary metrics:
+   * Retrieval Precision/Recall: Does the graph traversal find the nodes that actually contain the answer?.56
+   * Generation Faithfulness: Does the LLM's answer contradict the retrieved graph context?.56
+Frameworks like RAGAS (RAG Assessment) can automate this by using a second LLM to judge the quality of the primary model's output.56 To save on costs, a local model like Llama-3-8B can be used as the judge.57
+Performance Benchmarks and Comparative Analysis
+The benefits of GraphRAG are most evident in complex reasoning tasks.1 Benchmarking on the GraphRAG-Bench dataset indicates that while standard RAG may perform better on simple fact retrieval, GraphRAG variants consistently win on multi-hop and contextual summarization tasks.1
+
+
+Task Category
+	Model
+	Accuracy (%)
+	ROUGE-L
+	Token Efficiency
+	Fact Retrieval
+	Basic RAG (w/ rerank)
+	60.92
+	36.08
+	High
+	Fact Retrieval
+	MS-GraphRAG
+	49.29
+	26.11
+	Low 1
+	Complex Reasoning
+	Basic RAG (w/ rerank)
+	42.93
+	15.39
+	High
+	Complex Reasoning
+	MS-GraphRAG
+	50.93
+	24.09
+	Low 1
+	Contextual Summarize
+	Basic RAG (w/ rerank)
+	51.30
+	83.64
+	High
+	Contextual Summarize
+	MS-GraphRAG
+	64.40
+	75.58
+	Low 1
+	Multi-Hop (Financial)
+	SM-ISAGNN
+	96.67
+	N/A
+	High 58
+	A key takeaway for student projects is the accuracy-latency trade-off.21 Uncapped 5-hop queries on large graphs can exceed 10-second response times, which may be unacceptable for interactive applications.34 Capping traversals to 2 or 3 hops generally provides the best balance of context and speed.34
+Security Considerations: Logical Poisoning in Financial Graphs
+In the financial sector, the integrity of the Knowledge Graph is paramount.59 GraphRAG systems are vulnerable to "Logical Poisoning" attacks (e.g., LogicPoison), where adversarial entities or relationships are injected into the data sources.59 Because GraphRAG relies on the topological structure for reasoning, even a few poisoned edges can cause the LLM to propagate incorrect logical chains across the entire network.59
+For example, an attacker could inject a relationship indicating that a high-risk entity is a subsidiary of a low-risk, trusted institution.59 During a risk assessment query, the GraphRAG system would traverse this edge and incorrectly lower the risk score of the malicious entity.59 Protecting against these attacks requires the implementation of relation filtering and the use of community detection to identify anomalous subgraphs that do not align with established organizational patterns.59
+Advanced Computer Science Applications: Financial Sentiment Propagation
+A sophisticated application for GraphRAG is the propagation of sentiment through financial supply chains.60 Standard sentiment analysis of news articles often misses the secondary and tertiary effects of a market event.3
+By modeling the supply chain as a graph (Company A    supplies    Company B), a GraphRAG system can perform "sentiment traversal".3 If a negative news event is detected for Company A, the system can retrieve the subgraph of its customers and use the LLM to reason about the potential impact on their future earnings.60
+This involves a three-step pipeline:
+   1. Sentiment Extraction: Using the LLM to assign sentiment scores (Bullish, Bearish, Neutral) to news-related entities.60
+   2. Graph Update: Updating node attributes with the latest sentiment scores and timestamps.60
+   3. Reasoning Retrieval: When asked about Company B, the system retrieves its supplier's sentiment and incorporates it into the final response, providing a holistic view of market risk.60
+Conclusion: The Path Forward for Research and Development
+GraphRAG is not merely a search tool; it is a structural reasoning engine that aligns perfectly with the interconnected nature of the financial sector.10 For a computer science student, the project offers a rigorous exploration of graph-theoretic algorithms, data engineering, and hardware optimization.6
+The successful implementation of such a system on low-end hardware requires a shift away from "brute-force" cloud-based GraphRAG toward lightweight, dual-level retrieval architectures.7 By focusing on algorithmic efficiency—such as SCC identification for AML, weighted tree traversal for UBO, and MST computation for risk—students can build systems that rival commercial solutions while remaining within the bounds of a modest hardware budget.1
+The integration of temporal dynamics and security measures against logical poisoning represents the "bleeding edge" of current research, providing ample room for original contributions in senior design or master’s projects.46 Ultimately, GraphRAG provides the auditable, relationship-aware context that the financial world demands, bridging the gap between raw textual data and actionable financial intelligence.2
+Works cited
+   1. When to use Graphs in RAG: A Comprehensive Analysis for Graph Retrieval-Augmented Generation - arXiv, accessed April 10, 2026, https://arxiv.org/html/2506.05690v3
+   2. VectorRAG vs GraphRAG: March 2025 Technical Challenges - FalkorDB, accessed April 10, 2026, https://www.falkordb.com/blog/vectorrag-vs-graphrag-technical-challenges-enterprise-ai-march25/
+   3. Why RAG Is Failing at Complex Questions (And How Knowledge Graphs Fix It), accessed April 10, 2026, https://dev.to/ambalogun/why-rag-is-failing-at-complex-questions-and-how-knowledge-graphs-fix-it-5chj
+   4. How Graph RAG and Gen AI Could Transform Financial Crime Detection - Seneth Lakshan, accessed April 10, 2026, https://senethlakshan.medium.com/how-graph-rag-and-gen-ai-could-transform-financial-crime-detection-1019b202f5b2
+   5. GraphRAG vs. Vector RAG: Side-by-side comparison guide - Meilisearch, accessed April 10, 2026, https://www.meilisearch.com/blog/graph-rag-vs-vector-rag
+   6. seeking advice for Senior Project: GraphRAG on Financial Data (SEC Filings) – Is it worth it, and what lies beyond Q&A? : r/Rag - Reddit, accessed April 10, 2026, https://www.reddit.com/r/Rag/comments/1r2ui6f/seeking_advice_for_senior_project_graphrag_on/
+   7. The Complete Developer's Guide to GraphRAG, LightRAG, and AgenticRAG - DEV Community, accessed April 10, 2026, https://dev.to/superorange0707/the-complete-developers-guide-to-graphrag-lightrag-and-agenticrag-14go
+   8. I built a fully local GraphRAG pipeline (0 GPUs needed) using Llama 3.1, Neo4j, and LangChain. Code included! - Reddit, accessed April 10, 2026, https://www.reddit.com/r/LocalLLM/comments/1s5wk1t/i_built_a_fully_local_graphrag_pipeline_0_gpus/
+   9. Understanding GraphRAG: How Does It Compare with RAG? - Charter Global, accessed April 10, 2026, https://charterglobal.com/what-is-graphrag/
+   10. GraphRAG vs. Traditional RAG: When Multi-Hop Reasoning Becomes Your Competitive Advantage, accessed April 10, 2026, https://ragaboutit.com/graphrag-vs-traditional-rag-when-multi-hop-reasoning-becomes-your-competitive-advantage/
+   11. GraphRAG vs. Vector RAG: When Knowledge Graphs Outperform Semantic Search - Fluree, accessed April 10, 2026, https://flur.ee/fluree-blog/graphrag-vs-vector-rag-when-knowledge-graphs-outperform-semantic-search/
+   12. Vector Databases vs. Graph RAG for Agent Memory: When to Use Which - MachineLearningMastery.com, accessed April 10, 2026, https://machinelearningmastery.com/vector-databases-vs-graph-rag-for-agent-memory-when-to-use-which/
+   13. Fight Money Laundering with Graph Analytics - Oracle, accessed April 10, 2026, https://www.oracle.com/financial-services/aml-financial-crime-compliance/fight-money-laundering-with-graph-analytics/
+   14. Graph analytics and anti-money laundering: 8 use cases - Linkurious, accessed April 10, 2026, https://linkurious.com/blog/anti-money-laundering-use-cases-graph-analytics/
+   15. Intelligent Anti-Money Laundering Transaction Pattern Recognition System Based on Graph Neural Networks | TechRxiv, accessed April 10, 2026, https://www.techrxiv.org/doi/10.36227/techrxiv.173337595.54829678
+   16. Extracting Money Laundering Transactions from Quasi-Temporal Graph Representation, accessed April 10, 2026, https://arxiv.org/html/2604.02899v1
+   17. Parallel path detection for fraudulent accounts in banks based on graph analysis - PMC, accessed April 10, 2026, https://pmc.ncbi.nlm.nih.gov/articles/PMC10773873/
+   18. Exploring Risk Contagion Using Graph Theory and Markov Chains - MathWorks, accessed April 10, 2026, https://www.mathworks.com/company/technical-articles/exploring-risk-contagion-using-graph-theory-and-markov-chains.html
+   19. Contagion in Financial Networks*, accessed April 10, 2026, https://www.financialresearch.gov/working-papers/files/OFRwp-2015-21_Contagion-in-Financial-Networks.pdf
+   20. Working Paper No. 383 Contagion in financial networks - Bank of England, accessed April 10, 2026, https://www.bankofengland.co.uk/-/media/boe/files/working-paper/2010/contagion-in-financial-networks.pdf
+   21. Understanding GraphRAG vs. LightRAG: A Comparative Analysis for Enhanced Knowledge Retrieval - Maarga Systems, accessed April 10, 2026, https://www.maargasystems.com/2025/05/12/understanding-graphrag-vs-lightrag-a-comparative-analysis-for-enhanced-knowledge-retrieval/
+   22. RAG vs. GraphRAG: A Systematic Evaluation and Key Insights - arXiv, accessed April 10, 2026, https://arxiv.org/html/2502.11371v3
+   23. Understanding LightRAG: A New Era in RAG - NashTech Blog, accessed April 10, 2026, https://blog.nashtechglobal.com/understanding-lightrag-a-new-era-in-rag/
+   24. RAM usage, Model streaming or alternatives - Beginners - Hugging Face Forums, accessed April 10, 2026, https://discuss.huggingface.co/t/ram-usage-model-streaming-or-alternatives/173719
+   25. 7 Best AI Models for 8GB RAM in 2026 (Tested & Ranked) | Local AI Master, accessed April 10, 2026, https://localaimaster.com/blog/best-local-ai-models-8gb-ram
+   26. Brief Breakdown of nano-graphrag: A Lightweight Alternative to GraphRAG | FinCatch Blog, accessed April 10, 2026, https://www.fincatch.io/blog/brief-breakdown-of-nano-graphrag-a-lightweight-alternative-to-graphrag
+   27. Under the Covers With LightRAG: Extraction - Neo4j, accessed April 10, 2026, https://neo4j.com/blog/developer/under-the-covers-with-lightrag-extraction/
+   28. How LightRAG Outperforms GraphRAG in Data Retrieval - Geeky Gadgets, accessed April 10, 2026, https://www.geeky-gadgets.com/how-lightrag-is-transforming-data-management/
+   29. LIGHTRAG: SIMPLE AND FAST RETRIEVAL-AUGMENTED GENERATION | by Jeong Yitae, accessed April 10, 2026, https://jeongiitae.medium.com/lightrag-simple-and-fast-retrieval-augmented-generation-bc6ccd5264a1
+   30. LightRAG, accessed April 10, 2026, https://lightrag.github.io/
+   31. To calculate the memory available for a gguf model do I just add the gpus vram and the ram? : r/LocalLLaMA - Reddit, accessed April 10, 2026, https://www.reddit.com/r/LocalLLaMA/comments/1qxedgt/to_calculate_the_memory_available_for_a_gguf/
+   32. Llama-3 8B Model Stats - Dev Genius, accessed April 10, 2026, https://blog.devgenius.io/llama-3-model-stats-4ce2e720161a
+   33. I tried fine-tuning Llama 3.1 8b and then hooked it up to the Cheshire Cat, accessed April 10, 2026, https://cheshirecat.ai/i-tried-fine-tuning-llama-3-1-8b-and-then-hooked-it-up-to-the-cheshire-cat/
+   34. What Is GraphRAG? Architecture, Enterprise Use Cases, and RAG Comparison - Atlan, accessed April 10, 2026, https://atlan.com/know/what-is-graphrag/
+   35. Enhancing Startup Success Predictions in Venture Capital: A GraphRAG Augmented Multivariate Time Series Method - arXiv, accessed April 10, 2026, https://arxiv.org/html/2408.09420v4
+   36. neo4j-examples/sec-edgar-notebooks: Active WIP for experimenting with GraphRAG and Knowledge Graphs - GitHub, accessed April 10, 2026, https://github.com/neo4j-examples/sec-edgar-notebooks
+   37. What Is Entity Resolution? - Graph Database - Neo4j, accessed April 10, 2026, https://neo4j.com/blog/graph-database/what-is-entity-resolution/
+   38. PREreview of “Financial Named Entity Recognition: How Far Can LLM Go?”, accessed April 10, 2026, https://prereview.org/reviews/19039536
+   39. Building a RAG system for SEC filings - Lucas Guerin, accessed April 10, 2026, https://lucasguerin.fr/posts/rag-system-for-sec-filings/
+   40. Building Entity Graphs: From Unstructured Text to Graphs in Minutes - Memgraph, accessed April 10, 2026, https://memgraph.com/blog/unstructured-text-to-entity-graphs-rag-tool
+   41. Open Banking Dataset: Free Data Sources & Downloads [2026], accessed April 10, 2026, https://www.openbankingtracker.com/open-banking-datasets
+   42. Entity extraction using Graphs - by Sujan Sivaji - Medium, accessed April 10, 2026, https://medium.com/@sujansivaji/entity-extraction-using-graphs-603dbaf3b2e1
+   43. Best 13 Free Financial Datasets for Machine Learning [Updated] - Iguazio, accessed April 10, 2026, https://www.iguazio.com/blog/best-13-free-financial-datasets-for-machine-learning/
+   44. GraphRAG Architecture: Components, Workflow & Implementation Guide - PuppyGraph, accessed April 10, 2026, https://www.puppygraph.com/blog/graphrag-architecture
+   45. Get Started With GraphRAG: Neo4j's Ecosystem Tools, accessed April 10, 2026, https://neo4j.com/blog/news/graphrag-ecosystem-tools/
+   46. Temporal Knowledge Graphs in Banking: From Static Truth to Living Financial Memory | by balaji bal | Mar, 2026 | Medium, accessed April 10, 2026, https://medium.com/@balajibal/temporal-knowledge-graphs-in-banking-from-static-truth-to-living-financial-memory-4c6026514926
+   47. Temporal Agents with Knowledge Graphs - OpenAI Developers, accessed April 10, 2026, https://developers.openai.com/cookbook/examples/partners/temporal_agents_with_knowledge_graphs/temporal_agents
+   48. Financial Knowledge Graph Dataset - Emergent Mind, accessed April 10, 2026, https://www.emergentmind.com/topics/financial-knowledge-graph-dataset
+   49. FinDKG: Financial Dynamic Knowledge Graph - Victor Xiaohui Li, accessed April 10, 2026, https://xiaohui-victor-li.github.io/FinDKG/
+   50. Intro to GraphRAG, accessed April 10, 2026, https://graphrag.com/concepts/intro-to-graphrag/
+   51. RAG Isn't One-Size-Fits-All: Here's How to Tune It for Your Use Case - LanceDB, accessed April 10, 2026, https://www.lancedb.com/blog/rag-isnt-one-size-fits-all
+   52. Leveraging Graph-RAG and Prompt Engineering to Enhance LLM-Based Automated Requirement Traceability and Compliance Checks - arXiv, accessed April 10, 2026, https://arxiv.org/html/2412.08593v1
+   53. Top 10 Open Source Graph Databases in 2025 - GeeksforGeeks, accessed April 10, 2026, https://www.geeksforgeeks.org/blogs/open-source-graph-databases/
+   54. GraphRAG-Enabled Local Large Language Model for Gestational Diabetes Mellitus: Development of a Proof-of-Concept - PMC, accessed April 10, 2026, https://pmc.ncbi.nlm.nih.gov/articles/PMC12767777/
+   55. GitHub - vectara/open-rag-eval: RAG evaluation without the need for "golden answers", accessed April 10, 2026, https://github.com/vectara/open-rag-eval
+   56. A complete guide to RAG evaluation: metrics, testing and best practices - Evidently AI, accessed April 10, 2026, https://www.evidentlyai.com/llm-guide/rag-evaluation
+   57. Best ways to evaluate rag implementation? - Reddit, accessed April 10, 2026, https://www.reddit.com/r/Rag/comments/1nihlmz/best_ways_to_evaluate_rag_implementation/
+   58. Contagion Path Prediction in Financial Enterprise Networks Using a Starling Murmuration Optimized Dual-Encoder Self-Attention GNN (SM-ISAGNN) | Informatica, accessed April 10, 2026, https://www.informatica.si/index.php/informatica/article/view/10485
+   59. LogicPoison: Logical Attacks on Graph Retrieval-Augmented Generation - arXiv, accessed April 10, 2026, https://arxiv.org/html/2604.02954v1
+   60. Combining LLM-Generated Knowledge Graphs with RAG for Financial Sentiment Extraction - SenticNet, accessed April 10, 2026, https://www.sentic.net/knowledge-graphs-with-rag-for-financial-sentiment-extraction.pdf
+   61. Design and Performance Evaluation of LLM-Based RAG Pipelines for Chatbot Services in International Student Admissions - MDPI, accessed April 10, 2026, https://www.mdpi.com/2079-9292/14/15/3095

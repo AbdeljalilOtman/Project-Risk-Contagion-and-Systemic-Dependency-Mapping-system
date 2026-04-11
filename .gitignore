@@ -1,0 +1,11 @@
+__pycache__/
+.pytest_cache/
+.venv/
+.tools/
+.env
+*.pyc
+*.pyo
+*.pyd
+*.log
+*.egg-info/
+data/local_graph_store.json

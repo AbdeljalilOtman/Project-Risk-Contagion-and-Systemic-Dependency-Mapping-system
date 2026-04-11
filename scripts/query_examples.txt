@@ -1,0 +1,6 @@
+Example queries:
+
+1. If the automotive sector experiences a 20% downturn, which regional banks are most at risk?
+2. Which institutions act as bridge nodes for contagion between commercial real estate and regional insurance?
+3. Show the shortest contagion pathways from automotive to regional banks.
+4. Which risk factors are most frequently mentioned in recent filings connected to supply chain exposure?

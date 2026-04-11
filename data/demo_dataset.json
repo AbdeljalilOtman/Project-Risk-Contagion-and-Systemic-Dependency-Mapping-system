@@ -1,0 +1,132 @@
+{
+  "sectors": [
+    "Automotive",
+    "Commercial Real Estate",
+    "Regional Insurance",
+    "Industrial Supply Chain",
+    "Consumer Credit",
+    "Macroeconomy"
+  ],
+  "institutions": [
+    {
+      "key": "inst_north_valley_bank",
+      "name": "North Valley Regional Bank",
+      "institution_type": "RegionalBank",
+      "region": "US Midwest"
+    },
+    {
+      "key": "inst_lakeside_bank",
+      "name": "Lakeside Regional Bank",
+      "institution_type": "RegionalBank",
+      "region": "US Northeast"
+    },
+    {
+      "key": "inst_metro_capital",
+      "name": "Metro Capital Bank",
+      "institution_type": "Bank",
+      "region": "US National"
+    }
+  ],
+  "companies": [
+    {
+      "key": "comp_autoparts_united",
+      "name": "Autoparts United",
+      "ticker": "APU"
+    },
+    {
+      "key": "comp_forgeworks_tier2",
+      "name": "ForgeWorks Tier-2 Manufacturing",
+      "ticker": "FWT"
+    },
+    {
+      "key": "comp_guard_regional_insurance",
+      "name": "Guard Regional Insurance",
+      "ticker": "GRI"
+    },
+    {
+      "key": "comp_cre_lending_trust",
+      "name": "CRE Lending Trust",
+      "ticker": "CRET"
+    }
+  ],
+  "holdings": [
+    {
+      "institution_key": "inst_north_valley_bank",
+      "company_key": "comp_autoparts_united",
+      "value_usd": 12500000,
+      "filing_date": "2025-12-31",
+      "source_doc": "demo_13f_nvb_2025q4"
+    },
+    {
+      "institution_key": "inst_north_valley_bank",
+      "company_key": "comp_forgeworks_tier2",
+      "value_usd": 5800000,
+      "filing_date": "2025-12-31",
+      "source_doc": "demo_13f_nvb_2025q4"
+    },
+    {
+      "institution_key": "inst_lakeside_bank",
+      "company_key": "comp_guard_regional_insurance",
+      "value_usd": 9100000,
+      "filing_date": "2025-12-31",
+      "source_doc": "demo_13f_lrb_2025q4"
+    },
+    {
+      "institution_key": "inst_lakeside_bank",
+      "company_key": "comp_cre_lending_trust",
+      "value_usd": 4700000,
+      "filing_date": "2025-12-31",
+      "source_doc": "demo_13f_lrb_2025q4"
+    },
+    {
+      "institution_key": "inst_metro_capital",
+      "company_key": "comp_autoparts_united",
+      "value_usd": 21000000,
+      "filing_date": "2025-12-31",
+      "source_doc": "demo_13f_mcb_2025q4"
+    }
+  ],
+  "risk_documents": [
+    {
+      "company_key": "comp_autoparts_united",
+      "filing_date": "2025-12-20",
+      "source_doc": "demo_10k_apu_2025",
+      "section": "Item 1A",
+      "text": "Our business depends on the automotive sector demand cycle and is exposed to supply chain disruption in critical metals. Interest rate volatility may reduce dealer financing demand and weaken downstream orders. Counterparty concentration among three Tier-2 suppliers can increase credit loss exposure during a macroeconomic downturn."
+    },
+    {
+      "company_key": "comp_forgeworks_tier2",
+      "filing_date": "2025-12-18",
+      "source_doc": "demo_10k_fwt_2025",
+      "section": "Item 1A",
+      "text": "ForgeWorks remains vulnerable to commercial real estate downturn in logistics hubs and inflation in transportation costs. We have material exposure to supply chain bottlenecks and counterparty default from specialized steel vendors."
+    },
+    {
+      "company_key": "comp_guard_regional_insurance",
+      "filing_date": "2025-12-15",
+      "source_doc": "demo_10k_gri_2025",
+      "section": "Item 1A",
+      "text": "The company may face regulatory change and interest rate volatility impacting reserve performance. Credit loss in regional lending partners and commercial real estate stress could amplify claim liquidity pressure."
+    }
+  ],
+  "sector_correlations": [
+    {
+      "source_sector": "Automotive",
+      "target_sector": "Industrial Supply Chain",
+      "coefficient": 0.79,
+      "as_of": "2025-12-31"
+    },
+    {
+      "source_sector": "Automotive",
+      "target_sector": "Regional Insurance",
+      "coefficient": 0.52,
+      "as_of": "2025-12-31"
+    },
+    {
+      "source_sector": "Commercial Real Estate",
+      "target_sector": "Regional Insurance",
+      "coefficient": 0.67,
+      "as_of": "2025-12-31"
+    }
+  ]
+}
