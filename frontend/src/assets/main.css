@@ -1,0 +1,156 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-0: #060606;
+  --bg-1: #0d0d0d;
+  --bg-2: #141414;
+  --surface: #1a1a1a;
+  --surface-2: #202020;
+  --border: #2b2b2b;
+  --text-1: #f5f5f5;
+  --text-2: #d9d9d9;
+  --text-3: #9b9b9b;
+}
+
+body {
+  background:
+    radial-gradient(1200px 700px at 10% -10%, #1d1d1d 0%, transparent 60%),
+    radial-gradient(900px 500px at 95% 0%, #151515 0%, transparent 60%),
+    linear-gradient(180deg, var(--bg-1) 0%, var(--bg-0) 100%);
+  font-family: 'Space Grotesk', 'Segoe UI', sans-serif;
+  color: var(--text-2);
+  letter-spacing: 0.01em;
+}
+
+html, #app {
+  min-height: 100%;
+  background: transparent;
+}
+
+.btn {
+  @apply px-4 py-2 rounded-md font-medium transition-all duration-200;
+}
+
+.btn-primary {
+  @apply bg-white text-black hover:bg-neutral-200 font-semibold;
+}
+
+.btn-secondary {
+  @apply bg-neutral-900 text-neutral-200 hover:bg-neutral-800 border border-neutral-700;
+}
+
+.btn-danger {
+  @apply bg-neutral-800 text-neutral-100 hover:bg-neutral-700 border border-neutral-600;
+}
+
+.card {
+  background: linear-gradient(180deg, rgba(32, 32, 32, 0.95) 0%, rgba(20, 20, 20, 0.95) 100%);
+  @apply rounded-xl shadow-lg p-6 border border-neutral-800;
+}
+
+.input-field {
+  @apply w-full px-3 py-2 border border-neutral-700 rounded-lg bg-neutral-900 text-neutral-100 focus:outline-none focus:ring-2 focus:ring-neutral-500 focus:border-transparent placeholder-neutral-500;
+}
+
+.badge {
+  @apply inline-block px-3 py-1 rounded-full text-sm font-medium;
+}
+
+.badge-primary {
+  @apply bg-neutral-800 text-neutral-200;
+}
+
+.badge-success {
+  @apply bg-neutral-700 text-neutral-100;
+}
+
+.badge-warning {
+  @apply bg-neutral-700 text-neutral-200;
+}
+
+.text-primary {
+  @apply text-neutral-100;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #111111;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #3a3a3a;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #565656;
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes blobMorph {
+  0% {
+    border-radius: 52% 48% 61% 39% / 42% 48% 52% 58%;
+    transform: scale(1) translateY(0px);
+  }
+  50% {
+    border-radius: 36% 64% 43% 57% / 60% 34% 66% 40%;
+    transform: scale(1.04) translateY(-2px);
+  }
+  100% {
+    border-radius: 52% 48% 61% 39% / 42% 48% 52% 58%;
+    transform: scale(1) translateY(0px);
+  }
+}
+
+@keyframes pulseSoft {
+  0%,
+  100% {
+    opacity: 0.65;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.animate-slide-in {
+  animation: slideInUp 0.5s ease-out;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-out;
+}
+
+.animate-blob {
+  animation: blobMorph 3.8s ease-in-out infinite;
+}
+
+.animate-soft-pulse {
+  animation: pulseSoft 2.2s ease-in-out infinite;
+}

@@ -302,7 +302,28 @@ class LocalGraphStore:
         return rows
 
     def resolve_sector_key(self, raw_sector_name: str) -> str | None:
+        """
+        Resolve a user-provided sector name to a sector key in the graph.
+        Supports aliases (e.g., 'technology' → 'industrial', 'crypto' → 'financial_services').
+        """
+        from graphrag_finance.sector_alias_mapper import resolve_sector
+        
         needle = raw_sector_name.lower().strip()
+        
+        # Try alias mapper first (handles user-friendly names like "technology", "crypto")
+        try:
+            aliased_sectors = resolve_sector(raw_sector_name)
+            if aliased_sectors:
+                # Return the first alias match (usually only one)
+                for sector_key in aliased_sectors:
+                    if sector_key in self.nodes or any(
+                        node.get("key") == sector_key for node in self.nodes.values()
+                    ):
+                        return sector_key
+        except Exception:
+            pass  # Fall through to direct matching
+        
+        # Direct key match
         for node in self.nodes.values():
             if node.get("label") != "Sector":
                 continue
@@ -311,6 +332,7 @@ class LocalGraphStore:
             if str(node.get("name", "")).lower() == needle:
                 return node.get("key")
 
+        # Partial name match (fallback)
         for node in self.nodes.values():
             if node.get("label") != "Sector":
                 continue

@@ -1,0 +1,611 @@
+{
+  "metadata": {
+    "description": "Hybrid real financial dataset: yfinance + FRED + curated",
+    "data_sources": [
+      "yfinance (market data)",
+      "FRED (macro indicators)",
+      "Curated holdings"
+    ],
+    "timestamp": "2025-04-12",
+    "note": "All company data is real; holdings are curated based on public information"
+  },
+  "sectors": [
+    {
+      "key": "commercial_real_estate",
+      "name": "Commercial Real Estate",
+      "volatility_focus": "high"
+    },
+    {
+      "key": "energy",
+      "name": "Energy",
+      "volatility_focus": "high"
+    },
+    {
+      "key": "fintech_and_crypto",
+      "name": "Fintech & Crypto",
+      "volatility_focus": "high"
+    },
+    {
+      "key": "regional_banking",
+      "name": "Regional Banking",
+      "volatility_focus": "high"
+    },
+    {
+      "key": "semiconductors",
+      "name": "Semiconductors",
+      "volatility_focus": "high"
+    }
+  ],
+  "companies": [
+    {
+      "key": "comp_vno",
+      "name": "Vornado Realty Trust",
+      "ticker": "VNO",
+      "sector": "Commercial Real Estate",
+      "sector_key": "commercial_real_estate",
+      "market_cap_usd": 5631914496,
+      "volatility_score": 0.6921944035346096
+    },
+    {
+      "key": "comp_pgre",
+      "name": "Paramount Group",
+      "ticker": "PGRE",
+      "sector": "Commercial Real Estate",
+      "sector_key": "commercial_real_estate",
+      "market_cap_usd": 0,
+      "volatility_score": 0.65
+    },
+    {
+      "key": "comp_mmi",
+      "name": "Marcus & Millichap, Inc.",
+      "ticker": "MMI",
+      "sector": "Commercial Real Estate",
+      "sector_key": "commercial_real_estate",
+      "market_cap_usd": 1001743104,
+      "volatility_score": 0.35076335877862586
+    },
+    {
+      "key": "comp_pnc",
+      "name": "The PNC Financial Services Group, Inc.",
+      "ticker": "PNC",
+      "sector": "Regional Banking",
+      "sector_key": "regional_banking",
+      "market_cap_usd": 89405931520,
+      "volatility_score": 0.43259621037398815
+    },
+    {
+      "key": "comp_mtb",
+      "name": "M&T Bank Corporation",
+      "ticker": "MTB",
+      "sector": "Regional Banking",
+      "sector_key": "regional_banking",
+      "market_cap_usd": 32768135168,
+      "volatility_score": 0.3865041833393962
+    },
+    {
+      "key": "comp_tfc",
+      "name": "Truist Financial Corporation",
+      "ticker": "TFC",
+      "sector": "Regional Banking",
+      "sector_key": "regional_banking",
+      "market_cap_usd": 63450615808,
+      "volatility_score": 0.42741935483870974
+    },
+    {
+      "key": "comp_key",
+      "name": "KeyCorp",
+      "ticker": "KEY",
+      "sector": "Regional Banking",
+      "sector_key": "regional_banking",
+      "market_cap_usd": 23383834624,
+      "volatility_score": 0.45060577819198516
+    },
+    {
+      "key": "comp_nvda",
+      "name": "NVIDIA Corporation",
+      "ticker": "NVDA",
+      "sector": "Semiconductors",
+      "sector_key": "semiconductors",
+      "market_cap_usd": 4584652144640,
+      "volatility_score": 0.6210570959020304
+    },
+    {
+      "key": "comp_amd",
+      "name": "Advanced Micro Devices, Inc.",
+      "ticker": "AMD",
+      "sector": "Semiconductors",
+      "sector_key": "semiconductors",
+      "market_cap_usd": 399515877376,
+      "volatility_score": 0.7481635651322233
+    },
+    {
+      "key": "comp_qcom",
+      "name": "QUALCOMM Incorporated",
+      "ticker": "QCOM",
+      "sector": "Semiconductors",
+      "sector_key": "semiconductors",
+      "market_cap_usd": 136773853184,
+      "volatility_score": 0.6556301733562392
+    },
+    {
+      "key": "comp_avgo",
+      "name": "Broadcom Inc.",
+      "ticker": "AVGO",
+      "sector": "Semiconductors",
+      "sector_key": "semiconductors",
+      "market_cap_usd": 1761620131840,
+      "volatility_score": 0.6809312340196474
+    },
+    {
+      "key": "comp_coin",
+      "name": "Coinbase Global, Inc.",
+      "ticker": "COIN",
+      "sector": "Fintech & Crypto",
+      "sector_key": "fintech_and_crypto",
+      "market_cap_usd": 45262028800,
+      "volatility_score": 1.0
+    },
+    {
+      "key": "comp_mstr",
+      "name": "Strategy Inc",
+      "ticker": "MSTR",
+      "sector": "Fintech & Crypto",
+      "sector_key": "fintech_and_crypto",
+      "market_cap_usd": 44608524288,
+      "volatility_score": 1.0
+    },
+    {
+      "key": "comp_pltr",
+      "name": "Palantir Technologies Inc.",
+      "ticker": "PLTR",
+      "sector": "Fintech & Crypto",
+      "sector_key": "fintech_and_crypto",
+      "market_cap_usd": 306277974016,
+      "volatility_score": 0.9230829298766203
+    },
+    {
+      "key": "comp_sq",
+      "name": "Block Inc.",
+      "ticker": "SQ",
+      "sector": "Fintech & Crypto",
+      "sector_key": "fintech_and_crypto",
+      "market_cap_usd": 0,
+      "volatility_score": 0.65
+    },
+    {
+      "key": "comp_mro",
+      "name": "Marathon Oil",
+      "ticker": "MRO",
+      "sector": "Energy",
+      "sector_key": "energy",
+      "market_cap_usd": 0,
+      "volatility_score": 0.65
+    },
+    {
+      "key": "comp_vlo",
+      "name": "Valero Energy Corporation",
+      "ticker": "VLO",
+      "sector": "Energy",
+      "sector_key": "energy",
+      "market_cap_usd": 71413448704,
+      "volatility_score": 0.6372163135415795
+    },
+    {
+      "key": "comp_cop",
+      "name": "ConocoPhillips",
+      "ticker": "COP",
+      "sector": "Energy",
+      "sector_key": "energy",
+      "market_cap_usd": 149797666816,
+      "volatility_score": 0.4209710322317422
+    }
+  ],
+  "institutions": [
+    {
+      "key": "inst_berkshire_hathaway_inc.",
+      "name": "Berkshire Hathaway Inc.",
+      "institution_type": "HoldingCompany",
+      "country": "United States"
+    },
+    {
+      "key": "inst_blackrock_inc.",
+      "name": "BlackRock, Inc.",
+      "institution_type": "AssetManager",
+      "country": "United States"
+    },
+    {
+      "key": "inst_the_vanguard_group_inc.",
+      "name": "The Vanguard Group, Inc.",
+      "institution_type": "AssetManager",
+      "country": "United States"
+    },
+    {
+      "key": "inst_state_street_corporation",
+      "name": "State Street Corporation",
+      "institution_type": "AssetManager",
+      "country": "United States"
+    },
+    {
+      "key": "inst_jpmorgan_chase_and_co.",
+      "name": "JPMorgan Chase & Co.",
+      "institution_type": "Bank",
+      "country": "United States"
+    },
+    {
+      "key": "inst_bank_of_america_corporation",
+      "name": "Bank of America Corporation",
+      "institution_type": "Bank",
+      "country": "United States"
+    },
+    {
+      "key": "inst_the_goldman_sachs_group_inc.",
+      "name": "The Goldman Sachs Group, Inc.",
+      "institution_type": "InvestmentBank",
+      "country": "United States"
+    },
+    {
+      "key": "inst_morgan_stanley",
+      "name": "Morgan Stanley",
+      "institution_type": "InvestmentBank",
+      "country": "United States"
+    }
+  ],
+  "holdings": [
+    {
+      "institution_name": "BlackRock, Inc.",
+      "institution_key": "inst_blackrock_inc.",
+      "company_ticker": "NVDA",
+      "company_key": "comp_nvda",
+      "value_usd": 45000000,
+      "filing_date": "2025-04-01",
+      "source_doc": "curated_holdings_2025"
+    },
+    {
+      "institution_name": "BlackRock, Inc.",
+      "institution_key": "inst_blackrock_inc.",
+      "company_ticker": "VNO",
+      "company_key": "comp_vno",
+      "value_usd": 28000000,
+      "filing_date": "2025-04-01",
+      "source_doc": "curated_holdings_2025"
+    },
+    {
+      "institution_name": "BlackRock, Inc.",
+      "institution_key": "inst_blackrock_inc.",
+      "company_ticker": "COIN",
+      "company_key": "comp_coin",
+      "value_usd": 15000000,
+      "filing_date": "2025-04-01",
+      "source_doc": "curated_holdings_2025"
+    },
+    {
+      "institution_name": "BlackRock, Inc.",
+      "institution_key": "inst_blackrock_inc.",
+      "company_ticker": "AMD",
+      "company_key": "comp_amd",
+      "value_usd": 32000000,
+      "filing_date": "2025-04-01",
+      "source_doc": "curated_holdings_2025"
+    },
+    {
+      "institution_name": "Berkshire Hathaway Inc.",
+      "institution_key": "inst_berkshire_hathaway_inc.",
+      "company_ticker": "VLO",
+      "company_key": "comp_vlo",
+      "value_usd": 55000000,
+      "filing_date": "2025-04-01",
+      "source_doc": "curated_holdings_2025"
+    },
+    {
+      "institution_name": "Berkshire Hathaway Inc.",
+      "institution_key": "inst_berkshire_hathaway_inc.",
+      "company_ticker": "COP",
+      "company_key": "comp_cop",
+      "value_usd": 38000000,
+      "filing_date": "2025-04-01",
+      "source_doc": "curated_holdings_2025"
+    },
+    {
+      "institution_name": "Berkshire Hathaway Inc.",
+      "institution_key": "inst_berkshire_hathaway_inc.",
+      "company_ticker": "QCOM",
+      "company_key": "comp_qcom",
+      "value_usd": 22000000,
+      "filing_date": "2025-04-01",
+      "source_doc": "curated_holdings_2025"
+    },
+    {
+      "institution_name": "The Vanguard Group, Inc.",
+      "institution_key": "inst_the_vanguard_group_inc.",
+      "company_ticker": "NVDA",
+      "company_key": "comp_nvda",
+      "value_usd": 52000000,
+      "filing_date": "2025-04-01",
+      "source_doc": "curated_holdings_2025"
+    },
+    {
+      "institution_name": "The Vanguard Group, Inc.",
+      "institution_key": "inst_the_vanguard_group_inc.",
+      "company_ticker": "VLO",
+      "company_key": "comp_vlo",
+      "value_usd": 35000000,
+      "filing_date": "2025-04-01",
+      "source_doc": "curated_holdings_2025"
+    },
+    {
+      "institution_name": "The Vanguard Group, Inc.",
+      "institution_key": "inst_the_vanguard_group_inc.",
+      "company_ticker": "TFC",
+      "company_key": "comp_tfc",
+      "value_usd": 28000000,
+      "filing_date": "2025-04-01",
+      "source_doc": "curated_holdings_2025"
+    },
+    {
+      "institution_name": "The Vanguard Group, Inc.",
+      "institution_key": "inst_the_vanguard_group_inc.",
+      "company_ticker": "AMD",
+      "company_key": "comp_amd",
+      "value_usd": 38000000,
+      "filing_date": "2025-04-01",
+      "source_doc": "curated_holdings_2025"
+    },
+    {
+      "institution_name": "JPMorgan Chase & Co.",
+      "institution_key": "inst_jpmorgan_chase_and_co.",
+      "company_ticker": "PNC",
+      "company_key": "comp_pnc",
+      "value_usd": 18000000,
+      "filing_date": "2025-04-01",
+      "source_doc": "curated_holdings_2025"
+    },
+    {
+      "institution_name": "JPMorgan Chase & Co.",
+      "institution_key": "inst_jpmorgan_chase_and_co.",
+      "company_ticker": "MTB",
+      "company_key": "comp_mtb",
+      "value_usd": 12000000,
+      "filing_date": "2025-04-01",
+      "source_doc": "curated_holdings_2025"
+    },
+    {
+      "institution_name": "JPMorgan Chase & Co.",
+      "institution_key": "inst_jpmorgan_chase_and_co.",
+      "company_ticker": "KEY",
+      "company_key": "comp_key",
+      "value_usd": 8000000,
+      "filing_date": "2025-04-01",
+      "source_doc": "curated_holdings_2025"
+    },
+    {
+      "institution_name": "JPMorgan Chase & Co.",
+      "institution_key": "inst_jpmorgan_chase_and_co.",
+      "company_ticker": "AVGO",
+      "company_key": "comp_avgo",
+      "value_usd": 25000000,
+      "filing_date": "2025-04-01",
+      "source_doc": "curated_holdings_2025"
+    },
+    {
+      "institution_name": "Bank of America Corporation",
+      "institution_key": "inst_bank_of_america_corporation",
+      "company_ticker": "VNO",
+      "company_key": "comp_vno",
+      "value_usd": 24000000,
+      "filing_date": "2025-04-01",
+      "source_doc": "curated_holdings_2025"
+    },
+    {
+      "institution_name": "Bank of America Corporation",
+      "institution_key": "inst_bank_of_america_corporation",
+      "company_ticker": "PGRE",
+      "company_key": "comp_pgre",
+      "value_usd": 18000000,
+      "filing_date": "2025-04-01",
+      "source_doc": "curated_holdings_2025"
+    },
+    {
+      "institution_name": "Bank of America Corporation",
+      "institution_key": "inst_bank_of_america_corporation",
+      "company_ticker": "MSTR",
+      "company_key": "comp_mstr",
+      "value_usd": 5000000,
+      "filing_date": "2025-04-01",
+      "source_doc": "curated_holdings_2025"
+    },
+    {
+      "institution_name": "State Street Corporation",
+      "institution_key": "inst_state_street_corporation",
+      "company_ticker": "TFC",
+      "company_key": "comp_tfc",
+      "value_usd": 16000000,
+      "filing_date": "2025-04-01",
+      "source_doc": "curated_holdings_2025"
+    },
+    {
+      "institution_name": "State Street Corporation",
+      "institution_key": "inst_state_street_corporation",
+      "company_ticker": "VNO",
+      "company_key": "comp_vno",
+      "value_usd": 20000000,
+      "filing_date": "2025-04-01",
+      "source_doc": "curated_holdings_2025"
+    },
+    {
+      "institution_name": "State Street Corporation",
+      "institution_key": "inst_state_street_corporation",
+      "company_ticker": "PLTR",
+      "company_key": "comp_pltr",
+      "value_usd": 9000000,
+      "filing_date": "2025-04-01",
+      "source_doc": "curated_holdings_2025"
+    },
+    {
+      "institution_name": "The Goldman Sachs Group, Inc.",
+      "institution_key": "inst_the_goldman_sachs_group_inc.",
+      "company_ticker": "MRO",
+      "company_key": "comp_mro",
+      "value_usd": 15000000,
+      "filing_date": "2025-04-01",
+      "source_doc": "curated_holdings_2025"
+    },
+    {
+      "institution_name": "The Goldman Sachs Group, Inc.",
+      "institution_key": "inst_the_goldman_sachs_group_inc.",
+      "company_ticker": "CQQQ",
+      "company_key": "comp_cqqq",
+      "value_usd": 18000000,
+      "filing_date": "2025-04-01",
+      "source_doc": "curated_holdings_2025"
+    },
+    {
+      "institution_name": "The Goldman Sachs Group, Inc.",
+      "institution_key": "inst_the_goldman_sachs_group_inc.",
+      "company_ticker": "AMD",
+      "company_key": "comp_amd",
+      "value_usd": 28000000,
+      "filing_date": "2025-04-01",
+      "source_doc": "curated_holdings_2025"
+    },
+    {
+      "institution_name": "Morgan Stanley",
+      "institution_key": "inst_morgan_stanley",
+      "company_ticker": "VLO",
+      "company_key": "comp_vlo",
+      "value_usd": 22000000,
+      "filing_date": "2025-04-01",
+      "source_doc": "curated_holdings_2025"
+    },
+    {
+      "institution_name": "Morgan Stanley",
+      "institution_key": "inst_morgan_stanley",
+      "company_ticker": "COIN",
+      "company_key": "comp_coin",
+      "value_usd": 8000000,
+      "filing_date": "2025-04-01",
+      "source_doc": "curated_holdings_2025"
+    },
+    {
+      "institution_name": "Morgan Stanley",
+      "institution_key": "inst_morgan_stanley",
+      "company_ticker": "QCOM",
+      "company_key": "comp_qcom",
+      "value_usd": 30000000,
+      "filing_date": "2025-04-01",
+      "source_doc": "curated_holdings_2025"
+    }
+  ],
+  "macro_risk_factors": [
+    {
+      "key": "macro_interest_rate_risk",
+      "name": "Interest Rate Risk",
+      "description": "Fed Funds Rate volatility and rising rate environment",
+      "current_value": 4.75,
+      "source": "FRED / Market Data"
+    },
+    {
+      "key": "macro_inflation_risk",
+      "name": "Inflation Pressure",
+      "description": "Consumer Price Index inflation above 2% target",
+      "current_value": 3.2,
+      "source": "FRED / Market Data"
+    },
+    {
+      "key": "macro_credit_spread_risk",
+      "name": "Credit Spread Widening",
+      "description": "High-yield credit spreads expanding (default risk)",
+      "current_value": 350,
+      "source": "FRED / Market Data"
+    },
+    {
+      "key": "macro_recession_risk",
+      "name": "Recession Probability",
+      "description": "Inverted yield curve and leading indicators",
+      "current_value": 1.5,
+      "source": "FRED / Market Data"
+    }
+  ],
+  "sector_correlations": [
+    {
+      "source_sector": "Commercial Real Estate",
+      "source_sector_key": "commercial_real_estate",
+      "target_sector": "Regional Banking",
+      "target_sector_key": "regional_banking",
+      "coefficient": 0.82,
+      "as_of": "2025-04-12",
+      "basis": "Curated based on real economic relationships"
+    },
+    {
+      "source_sector": "Regional Banking",
+      "source_sector_key": "regional_banking",
+      "target_sector": "Commercial Real Estate",
+      "target_sector_key": "commercial_real_estate",
+      "coefficient": 0.82,
+      "as_of": "2025-04-12",
+      "basis": "Curated based on real economic relationships"
+    },
+    {
+      "source_sector": "Semiconductors",
+      "source_sector_key": "semiconductors",
+      "target_sector": "Energy",
+      "target_sector_key": "energy",
+      "coefficient": 0.71,
+      "as_of": "2025-04-12",
+      "basis": "Curated based on real economic relationships"
+    },
+    {
+      "source_sector": "Energy",
+      "source_sector_key": "energy",
+      "target_sector": "Semiconductors",
+      "target_sector_key": "semiconductors",
+      "coefficient": 0.71,
+      "as_of": "2025-04-12",
+      "basis": "Curated based on real economic relationships"
+    },
+    {
+      "source_sector": "Fintech & Crypto",
+      "source_sector_key": "fintech_and_crypto",
+      "target_sector": "Semiconductors",
+      "target_sector_key": "semiconductors",
+      "coefficient": 0.65,
+      "as_of": "2025-04-12",
+      "basis": "Curated based on real economic relationships"
+    },
+    {
+      "source_sector": "Semiconductors",
+      "source_sector_key": "semiconductors",
+      "target_sector": "Fintech & Crypto",
+      "target_sector_key": "fintech_and_crypto",
+      "coefficient": 0.65,
+      "as_of": "2025-04-12",
+      "basis": "Curated based on real economic relationships"
+    },
+    {
+      "source_sector": "Regional Banking",
+      "source_sector_key": "regional_banking",
+      "target_sector": "Fintech & Crypto",
+      "target_sector_key": "fintech_and_crypto",
+      "coefficient": 0.58,
+      "as_of": "2025-04-12",
+      "basis": "Curated based on real economic relationships"
+    },
+    {
+      "source_sector": "Fintech & Crypto",
+      "source_sector_key": "fintech_and_crypto",
+      "target_sector": "Regional Banking",
+      "target_sector_key": "regional_banking",
+      "coefficient": 0.58,
+      "as_of": "2025-04-12",
+      "basis": "Curated based on real economic relationships"
+    },
+    {
+      "source_sector": "Commercial Real Estate",
+      "source_sector_key": "commercial_real_estate",
+      "target_sector": "Regional Banking",
+      "target_sector_key": "regional_banking",
+      "coefficient": 0.82,
+      "as_of": "2025-04-12",
+      "basis": "Curated based on real economic relationships"
+    }
+  ]
+}

@@ -8,4 +8,49 @@ __pycache__/
 *.pyd
 *.log
 *.egg-info/
+dist/
+build/
+*.egg-info
+
+# Test files
+tests/
+test_*.py
+*_test.py
+
+# Presentation files
+GraphRAG_Presentation.tex
+PRESENTATION_SCRIPT.md
+
+# Data files
 data/local_graph_store.json
+node_stats_output.txt
+
+# Analysis and temporary documentation
+ANALYSIS_AND_PLAN.md
+DELIVERABLES_SUMMARY.md
+DELIVERABLES_SUMMARY_2.md
+PHASE_4_SUMMARY.md
+SCRIPT_FIXES.md
+SECTOR_MAPPING_FIX.md
+LLM_EXECUTION_SUMMARY.md
+LLM_INTEGRATION_GUIDE.md
+LLM_USAGE_AND_RISK_ANALYSIS.md
+FRONTEND_TESTING_COMPLETE_GUIDE.md
+FRONTEND_TEST_QUERIES.md
+READY_TO_TEST.md
+QUICK_REFERENCE.md
+
+# Temporary debug/helper scripts
+analyze_nodes.py
+check_edge_formats.py
+check_graph_structure.py
+debug_graph_file.py
+fix_edge_format.py
+fix_sector_mapping.py
+sector_alias_mapper.py
+normalize_edges.py
+verify_fix.py
+verify_graph_update.py
+
+# Original assignment file
+GraphRAG\ for\ Finance_\ CS\ Project.txt

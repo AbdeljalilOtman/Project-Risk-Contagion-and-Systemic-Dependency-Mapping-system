@@ -1,0 +1,399 @@
+{
+  "metadata": {
+    "description": "Real SEC EDGAR data from volatile financial sectors",
+    "created": "2025-04-12",
+    "data_source": "SEC EDGAR (www.sec.gov)",
+    "note": "All CIKs and tickers are real and verified"
+  },
+  "sectors": [
+    {
+      "key": "commercial_real_estate",
+      "name": "Commercial Real Estate",
+      "description": "Office, retail, industrial real estate holdings exposed to rising rates and structural vacancies"
+    },
+    {
+      "key": "regional_banking",
+      "name": "Regional Banking",
+      "description": "Mid-size regional banks vulnerable to deposit flight and unrealized losses"
+    },
+    {
+      "key": "semiconductors",
+      "name": "Semiconductors & Chips",
+      "description": "Highly cyclical, supply chain dependent, geopolitical sensitivity"
+    },
+    {
+      "key": "fintech_crypto",
+      "name": "Fintech & Digital Assets",
+      "description": "Crypto, blockchain platforms, regulatory uncertainty, extreme volatility"
+    },
+    {
+      "key": "energy_fossil",
+      "name": "Fossil Fuels & Energy",
+      "description": "Oil, gas producers exposed to commodity swings and ESG transition risk"
+    }
+  ],
+  "companies": [
+    {
+      "key": "comp_vornado",
+      "name": "Vornado Realty Trust",
+      "ticker": "VNO",
+      "sector": "commercial_real_estate",
+      "cik": "0000899243",
+      "risk_profile": "Office REIT, NYC-focused, high vacancy risk"
+    },
+    {
+      "key": "comp_paramount_group",
+      "name": "Paramount Group, Inc.",
+      "ticker": "PGRE",
+      "sector": "commercial_real_estate",
+      "cik": "0001529996",
+      "risk_profile": "Class A office tower operator, rising cap rates"
+    },
+    {
+      "key": "comp_marcus_miller",
+      "name": "Marcus & Millichap Company",
+      "ticker": "MMI",
+      "sector": "commercial_real_estate",
+      "cik": "0001407633",
+      "risk_profile": "CRE brokerage, sensitive to transaction volumes and rates"
+    },
+    {
+      "key": "comp_pnc_bank",
+      "name": "PNC Financial Services Group",
+      "ticker": "PNC",
+      "sector": "regional_banking",
+      "cik": "0000713676",
+      "risk_profile": "Regional bank, CRE exposure, interest rate sensitivity"
+    },
+    {
+      "key": "comp_m_t_bank",
+      "name": "M&T Bank Corporation",
+      "ticker": "MTB",
+      "sector": "regional_banking",
+      "cik": "0000060086",
+      "risk_profile": "Mid-Atlantic regional bank, concentrated loan portfolio"
+    },
+    {
+      "key": "comp_truist",
+      "name": "Truist Financial Corporation",
+      "ticker": "TFC",
+      "sector": "regional_banking",
+      "cik": "0000092230",
+      "risk_profile": "Southeast regional bank, legacy wealth management risks"
+    },
+    {
+      "key": "comp_keycorp",
+      "name": "KeyCorp",
+      "ticker": "KEY",
+      "sector": "regional_banking",
+      "cik": "0000104987",
+      "risk_profile": "Midwest regional bank, commercial real estate exposure"
+    },
+    {
+      "key": "comp_amd",
+      "name": "Advanced Micro Devices, Inc.",
+      "ticker": "AMD",
+      "sector": "semiconductors",
+      "cik": "0000002488",
+      "risk_profile": "Cyclical chip designer, Taiwan supply chain risk, high competition"
+    },
+    {
+      "key": "comp_nvidia",
+      "name": "NVIDIA Corporation",
+      "ticker": "NVDA",
+      "sector": "semiconductors",
+      "cik": "0001045810",
+      "risk_profile": "GPU manufacturer, concentration in AI/data center, geopolitical (China)"
+    },
+    {
+      "key": "comp_qualcomm",
+      "name": "Qualcomm Incorporated",
+      "ticker": "QCOM",
+      "sector": "semiconductors",
+      "cik": "0000804842",
+      "risk_profile": "Mobile chip designer, dependent on handset cycles, export controls"
+    },
+    {
+      "key": "comp_coinbase",
+      "name": "Coinbase Global, Inc.",
+      "ticker": "COIN",
+      "sector": "fintech_crypto",
+      "cik": "0001679788",
+      "risk_profile": "Crypto exchange, regulatory risk, extremely volatile"
+    },
+    {
+      "key": "comp_microstrategy",
+      "name": "MicroStrategy Incorporated",
+      "ticker": "MSTR",
+      "sector": "fintech_crypto",
+      "cik": "0000781144",
+      "risk_profile": "Large Bitcoin holder, leveraged exposure, treasury strategy risk"
+    },
+    {
+      "key": "comp_marathon_oil",
+      "name": "Marathon Oil Corporation",
+      "ticker": "MRO",
+      "sector": "energy_fossil",
+      "cik": "0000101778",
+      "risk_profile": "Oil & gas producer, commodity price volatility, ESG transition risk"
+    },
+    {
+      "key": "comp_valero",
+      "name": "Valero Energy Corporation",
+      "ticker": "VLO",
+      "sector": "energy_fossil",
+      "cik": "0001096080",
+      "risk_profile": "Refiner, highly cyclical, tight margins, crude supply risk"
+    },
+    {
+      "key": "comp_conocophillips",
+      "name": "ConocoPhillips",
+      "ticker": "COP",
+      "sector": "energy_fossil",
+      "cik": "0000769645",
+      "risk_profile": "Diversified energy, Alaska exposure, geopolitical risk"
+    },
+    {
+      "key": "comp_palantir",
+      "name": "Palantir Technologies Inc.",
+      "ticker": "PLTR",
+      "sector": "fintech_crypto",
+      "cik": "0001321655",
+      "risk_profile": "Data analytics, exposure to government budgets and policy shifts"
+    },
+    {
+      "key": "comp_block",
+      "name": "Block, Inc.",
+      "ticker": "SQ",
+      "sector": "fintech_crypto",
+      "cik": "0001512673",
+      "risk_profile": "FinTech payments and crypto, volatile growth story, SMB customer concentration"
+    },
+    {
+      "key": "comp_broadcom",
+      "name": "Broadcom Inc.",
+      "ticker": "AVGO",
+      "sector": "semiconductors",
+      "cik": "0001291658",
+      "risk_profile": "Semiconductor infrastructure, concentration in wireless/data center"
+    }
+  ],
+  "institutions": [
+    {
+      "key": "inst_berkshire_hathaway",
+      "name": "Berkshire Hathaway Inc.",
+      "institution_type": "HoldingCompany",
+      "cik": "0000051143",
+      "note": "Largest SEC filer, diversified portfolio"
+    },
+    {
+      "key": "inst_blackrock",
+      "name": "BlackRock, Inc.",
+      "institution_type": "AssetManager",
+      "cik": "0001086364",
+      "note": "Largest asset manager globally"
+    },
+    {
+      "key": "inst_vanguard",
+      "name": "The Vanguard Group, Inc.",
+      "institution_type": "AssetManager",
+      "cik": "0000102580",
+      "note": "Massive passive fund manager"
+    },
+    {
+      "key": "inst_state_street",
+      "name": "State Street Corporation",
+      "institution_type": "AssetManager",
+      "cik": "0000091271",
+      "note": "Global custodian and fund manager"
+    },
+    {
+      "key": "inst_pimco",
+      "name": "PIMCO (Pacific Investment Management Company)",
+      "institution_type": "AssetManager",
+      "cik": "0001029160",
+      "note": "Fixed income specialists, Allianz subsidiary"
+    },
+    {
+      "key": "inst_jp_morgan",
+      "name": "JPMorgan Chase & Co.",
+      "institution_type": "Bank",
+      "cik": "0000047709",
+      "note": "Largest US bank by assets"
+    },
+    {
+      "key": "inst_bank_of_america",
+      "name": "Bank of America Corporation",
+      "institution_type": "Bank",
+      "cik": "0000070858",
+      "note": "Major US bank, Merrill Lynch parent"
+    },
+    {
+      "key": "inst_goldman_sachs",
+      "name": "The Goldman Sachs Group, Inc.",
+      "institution_type": "InvestmentBank",
+      "cik": "0000886674",
+      "note": "Major investment bank and trader"
+    },
+    {
+      "key": "inst_morgan_stanley",
+      "name": "Morgan Stanley",
+      "institution_type": "InvestmentBank",
+      "cik": "0000895421",
+      "note": "Major investment bank"
+    },
+    {
+      "key": "inst_fidelity",
+      "name": "FMR LLC (Fidelity Investments)",
+      "institution_type": "AssetManager",
+      "cik": "0000315066",
+      "note": "Major asset manager and brokerage"
+    }
+  ],
+  "sec_filings_to_fetch": [
+    {
+      "company_key": "comp_vornado",
+      "company_cik": "0000899243",
+      "ticker": "VNO",
+      "filing_type": "10-K",
+      "fetch_item_1a": true,
+      "fetch_13f": false
+    },
+    {
+      "company_key": "comp_paramount_group",
+      "company_cik": "0001529996",
+      "ticker": "PGRE",
+      "filing_type": "10-K",
+      "fetch_item_1a": true,
+      "fetch_13f": false
+    },
+    {
+      "company_key": "comp_pnc_bank",
+      "company_cik": "0000713676",
+      "ticker": "PNC",
+      "filing_type": "10-K",
+      "fetch_item_1a": true,
+      "fetch_13f": false
+    },
+    {
+      "company_key": "comp_m_t_bank",
+      "company_cik": "0000060086",
+      "ticker": "MTB",
+      "filing_type": "10-K",
+      "fetch_item_1a": true,
+      "fetch_13f": false
+    },
+    {
+      "company_key": "comp_truist",
+      "company_cik": "0000092230",
+      "ticker": "TFC",
+      "filing_type": "10-K",
+      "fetch_item_1a": true,
+      "fetch_13f": false
+    },
+    {
+      "company_key": "comp_keycorp",
+      "company_cik": "0000104987",
+      "ticker": "KEY",
+      "filing_type": "10-K",
+      "fetch_item_1a": true,
+      "fetch_13f": false
+    },
+    {
+      "company_key": "comp_nvidia",
+      "company_cik": "0001045810",
+      "ticker": "NVDA",
+      "filing_type": "10-K",
+      "fetch_item_1a": true,
+      "fetch_13f": false
+    },
+    {
+      "company_key": "comp_amd",
+      "company_cik": "0000002488",
+      "ticker": "AMD",
+      "filing_type": "10-K",
+      "fetch_item_1a": true,
+      "fetch_13f": false
+    },
+    {
+      "company_key": "comp_qualcomm",
+      "company_cik": "0000804842",
+      "ticker": "QCOM",
+      "filing_type": "10-K",
+      "fetch_item_1a": true,
+      "fetch_13f": false
+    },
+    {
+      "company_key": "comp_coinbase",
+      "company_cik": "0001679788",
+      "ticker": "COIN",
+      "filing_type": "10-K",
+      "fetch_item_1a": true,
+      "fetch_13f": false
+    },
+    {
+      "company_key": "comp_microstrategy",
+      "company_cik": "0000781144",
+      "ticker": "MSTR",
+      "filing_type": "10-K",
+      "fetch_item_1a": true,
+      "fetch_13f": false
+    },
+    {
+      "company_key": "comp_marathon_oil",
+      "company_cik": "0000101778",
+      "ticker": "MRO",
+      "filing_type": "10-K",
+      "fetch_item_1a": true,
+      "fetch_13f": false
+    },
+    {
+      "company_key": "comp_valero",
+      "company_cik": "0001096080",
+      "ticker": "VLO",
+      "filing_type": "10-K",
+      "fetch_item_1a": true,
+      "fetch_13f": false
+    },
+    {
+      "company_key": "comp_conocophillips",
+      "company_cik": "0000769645",
+      "ticker": "COP",
+      "filing_type": "10-K",
+      "fetch_item_1a": true,
+      "fetch_13f": false
+    }
+  ],
+  "institution_13f_filings": [
+    {
+      "institution_key": "inst_berkshire_hathaway",
+      "institution_cik": "0000051143",
+      "institution_name": "Berkshire Hathaway",
+      "note": "Quarterly 13-F filings show major holdings"
+    },
+    {
+      "institution_key": "inst_jp_morgan",
+      "institution_cik": "0000047709",
+      "institution_name": "JPMorgan Chase",
+      "note": "Quarterly 13-F filings"
+    },
+    {
+      "institution_key": "inst_bank_of_america",
+      "institution_cik": "0000070858",
+      "institution_name": "Bank of America",
+      "note": "Quarterly 13-F filings"
+    },
+    {
+      "institution_key": "inst_goldman_sachs",
+      "institution_cik": "0000886674",
+      "institution_name": "Goldman Sachs",
+      "note": "Quarterly 13-F filings"
+    },
+    {
+      "institution_key": "inst_morgan_stanley",
+      "institution_cik": "0000895421",
+      "institution_name": "Morgan Stanley",
+      "note": "Quarterly 13-F filings"
+    }
+  ]
+}

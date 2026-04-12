@@ -1,0 +1,20 @@
+{
+  "operation": "additional_data_ingestion",
+  "new_nodes": 10,
+  "new_edges": 10,
+  "total_nodes": 116,
+  "total_edges": 2259,
+  "new_companies": [
+    "TSLA",
+    "ORCL",
+    "SNOW",
+    "CRM",
+    "SUI",
+    "RIOT",
+    "MARA",
+    "HOOD",
+    "MU",
+    "ASML"
+  ],
+  "llm_insights": []
+}

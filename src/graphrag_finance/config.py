@@ -24,7 +24,7 @@ class Settings:
     local_graph_path: str = os.getenv("LOCAL_GRAPH_PATH", "data/local_graph_store.json")
 
     ollama_base_url: str = os.getenv("OLLAMA_BASE_URL", "http://localhost:11434")
-    ollama_model: str = os.getenv("OLLAMA_MODEL", "phi3:mini")
+    ollama_model: str = os.getenv("OLLAMA_MODEL", "gemma4")
     ollama_timeout_seconds: int = int(os.getenv("OLLAMA_TIMEOUT_SECONDS", "45"))
 
     chunk_size: int = int(os.getenv("CHUNK_SIZE", "700"))
